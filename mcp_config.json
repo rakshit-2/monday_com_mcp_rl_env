@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "simple-monday": {
+      "command": "/Users/apple/.pyenv/shims/python3",
+      "args": ["-m", "src.mcp_server.mcp_protocol_server"],
+      "cwd": "/Users/apple/Desktop/scaler_ai/rl_env/monday_com",
+      "env": {
+        "MONDAY_API_TOKEN": "${MONDAY_API_TOKEN}",
+        "SIMULATION_MODE": "true",
+        "LOG_LEVEL": "INFO",
+        "PYTHONPATH": "/Users/apple/Desktop/scaler_ai/rl_env/monday_com"
+      }
+    }
+  }
+}

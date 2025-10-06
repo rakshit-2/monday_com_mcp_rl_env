@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  monday-rl-mcp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: monday-rl-optimizer
+    ports:
+      - "8000:8000"
+    environment:
+      - MONDAY_API_TOKEN=${MONDAY_API_TOKEN}
+      - RL_MODEL_PATH=models/monday_rl_model
+      - SIMULATION_MODE=true
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../models:/app/models
+      - ../logs:/app/logs
+      - ../configs:/app/configs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Training service (can be run separately)
+  monday-rl-trainer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: monday-rl-trainer
+    environment:
+      - MONDAY_API_TOKEN=${MONDAY_API_TOKEN}
+      - SIMULATION_MODE=true
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../models:/app/models
+      - ../logs:/app/logs
+      - ../configs:/app/configs
+    command: ["python", "train_model.py"]
+    profiles:
+      - training
